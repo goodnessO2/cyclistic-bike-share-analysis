@@ -1,0 +1,8 @@
+install.packages("readr")
+library(readr)
+install.packages("dplyr")
+library(dplyr)
+files <- list.files(pattern = ".csv")
+head(files)
+cyclist_file <- lapply(files, read.csv)
+cyclistic_combined <- bind_rows(cyclist_file)
